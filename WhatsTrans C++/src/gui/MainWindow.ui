@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1100</width>
+        <height>780</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>Boundless Transfer</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QHBoxLayout" name="horizontalLayout">
+        <!-- Left Margin Spacer -->
+        <item>
+          <spacer name="leftSpacer">
+            <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+              <enum>QSizePolicy::Expanding</enum>
+            </property>
+          </spacer>
+        </item>
+
+        <!-- Main Sidebar (Settings, History, Transfer) -->
+        <item>
+          <widget class="QFrame" name="sidebarFrame">
+            <property name="frameShape">
+              <enum>QFrame::NoFrame</enum>
+            </property>
+            <layout class="QVBoxLayout" name="sidebarLayout">
+              <item>
+                <spacer name="sidebarTopSpacer">
+                  <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                  </property>
+                </spacer>
+              </item>
+              <item>
+                <widget class="QPushButton" name="btnTransferSidebar">
+                  <property name="text">
+                    <string>Transfer</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="btnHistory">
+                  <property name="text">
+                    <string>History</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="btnSettings">
+                  <property name="text">
+                    <string>Settings</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <spacer name="sidebarBottomSpacer">
+                  <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                  </property>
+                </spacer>
+              </item>
+            </layout>
+          </widget>
+        </item>
+
+        <!-- Gap -->
+        <item>
+          <spacer name="gapAfterSidebar">
+            <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+            </property>
+            <property name="sizeHint">
+              <size>
+                <width>12</width>
+                <height>20</height>
+              </size>
+            </property>
+          </spacer>
+        </item>
+
+        <!-- Transfer Sidebar (spinners + log), hidden by default -->
+        <item>
+          <widget class="QFrame" name="transferSidebarFrame">
+            <property name="visible">
+              <bool>false</bool>
+            </property>
+            <property name="frameShape">
+              <enum>QFrame::NoFrame</enum>
+            </property>
+            <layout class="QVBoxLayout" name="transferSidebarLayout">
+              <item>
+                <spacer name="transferTopSpacer">
+                  <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                  </property>
+                </spacer>
+              </item>
+
+              <!-- Phase 1 -->
+              <item>
+                <widget class="QLabel" name="spinnerPhase1">
+                  <property name="pixmap">
+                    <pixmap resource=":spinner.gif"/>
+                  </property>
+                  <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="labelPhase1">
+                  <property name="text">
+                    <string>Detecting devices…</string>
+                  </property>
+                  <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                  </property>
+                </widget>
+              </item>
+
+              <!-- Phase 2 -->
+              <item>
+                <widget class="QLabel" name="spinnerPhase2">
+                  <property name="pixmap">
+                    <pixmap resource=":spinner.gif"/>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="labelPhase2">
+                  <property name="text">
+                    <string>Extracting backup…</string>
+                  </property>
+                </widget>
+              </item>
+
+              <!-- Phase 3 -->
+              <item>
+                <widget class="QLabel" name="spinnerPhase3">
+                  <property name="pixmap">
+                    <pixmap resource=":spinner.gif"/>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="labelPhase3">
+                  <property name="text">
+                    <string>Converting data…</string>
+                  </property>
+                </widget>
+              </item>
+
+              <!-- Phase 4 -->
+              <item>
+                <widget class="QLabel" name="spinnerPhase4">
+                  <property name="pixmap">
+                    <pixmap resource=":spinner.gif"/>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="labelPhase4">
+                  <property name="text">
+                    <string>Transferring messages…</string>
+                  </property>
+                </widget>
+              </item>
+
+              <!-- Activity Log -->
+              <item>
+                <widget class="QTextEdit" name="logOutput">
+                  <property name="readOnly">
+                    <bool>true</bool>
+                  </property>
+                  <property name="minimumHeight">
+                    <number>200</number>
+                  </property>
+                  <property name="styleSheet">
+                    <string>background: #0f0f10; color: #e0e0e0; font-family: Consolas, monospace; font-size: 11px;</string>
+                  </property>
+                </widget>
+              </item>
+
+              <item>
+                <spacer name="transferBottomSpacer">
+                  <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                  </property>
+                </spacer>
+              </item>
+            </layout>
+          </widget>
+        </item>
+
+        <!-- Gap -->
+        <item>
+          <spacer name="gapBeforeStack">
+            <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+            </property>
+            <property name="sizeHint">
+              <size>
+                <width>12</width>
+                <height>20</height>
+              </size>
+            </property>
+          </spacer>
+        </item>
+
+        <!-- Main Content Area -->
+        <item>
+          <widget class="QStackedWidget" name="stackedWidget">
+            <!-- Launch Page -->
+            <widget class="QWidget" name="launchPage">
+              <layout class="QVBoxLayout" name="launchLayout">
+                <item>
+                  <spacer name="launchTopSpacer">
+                    <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                    </property>
+                  </spacer>
+                </item>
+                <item>
+                  <widget class="QLabel" name="launchPhoneGraphic">
+                    <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                    </property>
+                    <property name="pixmap">
+                      <pixmap resource=":phone_gray.svg"/>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="btnLaunchTransfer">
+                    <property name="text">
+                      <string>Transfer</string>
+                    </property>
+                    <property name="styleSheet">
+                      <string>background-color: #2ECC71; color: white; font-size: 18px; padding:12px; border-radius:6px;</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QLabel" name="launchSubtitle">
+                    <property name="text">
+                      <string>Restore everything. No fragments. No loss.</string>
+                    </property>
+                    <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                    </property>
+                    <property name="styleSheet">
+                      <string>color: #888888;</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <spacer name="launchBottomSpacer">
+                    <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                    </property>
+                  </spacer>
+                </item>
+              </layout>
+            </widget>
+
+            <!-- Settings Page -->
+            <widget class="SettingSidebar" name="settingsPage"/>
+
+            <!-- History/Media Preview -->
+            <widget class="MediaPreviewer" name="mediaPreviewPage"/>
+
+            <!-- iOS Restore View -->
+            <widget class="IOSRestoreView" name="iosPreviewView"/>
+          </widget>
+        </item>
+
+        <!-- Gap -->
+        <item>
+          <spacer name="gapAfterStack">
+            <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+            </property>
+            <property name="sizeHint">
+              <size>
+                <width>12</width>
+                <height>20</height>
+              </size>
+            </property>
+          </spacer>
+        </item>
+
+        <!-- Status Panel (hidden by default) -->
+        <item>
+          <widget class="QFrame" name="statusPanelFrame">
+            <property name="visible">
+              <bool>false</bool>
+            </property>
+            <layout class="QVBoxLayout" name="statusPanelLayout">
+              <item>
+                <spacer name="statusTopSpacer">
+                  <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                  </property>
+                </spacer>
+              </item>
+              <item>
+                <widget class="QLabel" name="statusTitleLabel">
+                  <property name="text">
+                    <string>Detecting devices…</string>
+                  </property>
+                  <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="styleSheet">
+                    <string>font-size:16px; font-weight:bold;</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="statusMessageLabel">
+                  <property name="text">
+                    <string>Please connect your Android device via USB.</string>
+                  </property>
+                  <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="wordWrap">
+                    <bool>true</bool>
+                  </property>
+                  <property name="styleSheet">
+                    <string>color:#AAAAAA; font-size:13px;</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <spacer name="statusBottomSpacer">
+                  <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeType">
+                    <enum>QSizePolicy::Expanding</enum>
+                  </property>
+                </spacer>
+              </item>
+            </layout>
+          </widget>
+        </item>
+
+        <!-- Right Margin Spacer -->
+        <item>
+          <spacer name="rightSpacer">
+            <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+              <enum>QSizePolicy::Expanding</enum>
+            </property>
+          </spacer>
+        </item>
+      </layout>
+    </widget>
+    <widget class="QMenuBar" name="menubar"/>
+    <widget class="QStatusBar" name="statusbar"/>
+  </widget>
+
+  <customwidgets>
+    <customwidget>
+      <class>SettingSidebar</class>
+      <extends>QWidget</extends>
+      <header>gui/SettingSidebar.h</header>
+    </customwidget>
+    <customwidget>
+      <class>MediaPreviewer</class>
+      <extends>QWidget</extends>
+      <header>gui/MediaPreviewer.h</header>
+    </customwidget>
+    <customwidget>
+      <class>IOSRestoreView</class>
+      <extends>QWidget</extends>
+      <header>gui/IOSRestoreView.h</header>
+    </customwidget>
+  </customwidgets>
+  <resources/>
+  <connections/>
+</ui>

@@ -1,0 +1,9 @@
+D:/Coding Projects/WhatsTrans C++/cmake-build-debug/CMakeFiles/WhatsTransPlus.dir
+D:/Coding Projects/WhatsTrans C++/cmake-build-debug/CMakeFiles/edit_cache.dir
+D:/Coding Projects/WhatsTrans C++/cmake-build-debug/CMakeFiles/rebuild_cache.dir
+D:/Coding Projects/WhatsTrans C++/cmake-build-debug/CMakeFiles/list_install_components.dir
+D:/Coding Projects/WhatsTrans C++/cmake-build-debug/CMakeFiles/install.dir
+D:/Coding Projects/WhatsTrans C++/cmake-build-debug/CMakeFiles/install/local.dir
+D:/Coding Projects/WhatsTrans C++/cmake-build-debug/CMakeFiles/install/strip.dir
+D:/Coding Projects/WhatsTrans C++/cmake-build-debug/CMakeFiles/WhatsTransPlus_autogen_timestamp_deps.dir
+D:/Coding Projects/WhatsTrans C++/cmake-build-debug/CMakeFiles/WhatsTransPlus_autogen.dir

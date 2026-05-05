@@ -1,0 +1,237 @@
+/* ============================================================================
+   Palette (for reference)
+   ----------------------------------------------------------------------------
+   --background-dark:     #121212
+   --background-paper:    #1E1E1E
+   --text-primary:        #E0E0E0
+   --accent:              #00FFCC
+   --border:              #333333
+   --disabled:            #777777
+   --hover-dark:          #222222
+   --selected-dark:       #2A2A2A
+   ============================================================================ */
+
+/* ============================================================================
+   Global Widget Defaults
+   ============================================================================ */
+QWidget {
+    background-color: #121212;
+    color: #E0E0E0;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+}
+
+/* ============================================================================
+   Labels & Headings
+   ============================================================================ */
+QLabel {
+    color: #00FFCC;
+    font-size: 16px;
+}
+
+/* ============================================================================
+   Push Buttons
+   ============================================================================ */
+QPushButton {
+    background-color: #00FFCC;
+    color: #121212;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background-color: #00E6B3;
+}
+QPushButton:pressed {
+    background-color: #00CC99;
+}
+QPushButton:disabled {
+    background-color: #333333;
+    color: #777777;
+}
+
+/* ============================================================================
+   Line Edit & Text Input
+   ============================================================================ */
+QLineEdit,
+QTextEdit {
+    background-color: #1E1E1E;
+    color: #E0E0E0;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+QLineEdit:focus,
+QTextEdit:focus {
+    border: 1px solid #00FFCC;
+}
+
+/* ============================================================================
+   ComboBox, SpinBox, Sliders
+   ============================================================================ */
+QComboBox,
+QSpinBox,
+QDoubleSpinBox {
+    background-color: #1E1E1E;
+    color: #E0E0E0;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    padding: 4px;
+}
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 18px;
+}
+QComboBox::down-arrow {
+    image: url(:/resources/icons/arrow-down.svg);
+}
+QSlider::groove:horizontal {
+    height: 6px;
+    background: #333333;
+    border-radius: 3px;
+}
+QSlider::handle:horizontal {
+    width: 12px;
+    background: #00FFCC;
+    margin: -3px 0;
+    border-radius: 6px;
+}
+
+/* ============================================================================
+   CheckBox & RadioButton
+   ============================================================================ */
+QCheckBox,
+QRadioButton {
+    spacing: 6px;
+}
+QCheckBox::indicator,
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+}
+QCheckBox::indicator:checked {
+    image: url(:/resources/icons/checkbox-checked.svg);
+}
+QCheckBox::indicator:unchecked {
+    image: url(:/resources/icons/checkbox-unchecked.svg);
+}
+QRadioButton::indicator:checked {
+    image: url(:/resources/icons/radio-checked.svg);
+}
+QRadioButton::indicator:unchecked {
+    image: url(:/resources/icons/radio-unchecked.svg);
+}
+
+/* ============================================================================
+   ProgressBar
+   ============================================================================ */
+QProgressBar {
+    background-color: #1E1E1E;
+    color: #00FFCC;
+    border: 1px solid #333333;
+    border-radius: 5px;
+    text-align: center;
+    padding: 2px;
+}
+QProgressBar::chunk {
+    background-color: #00FFCC;
+    border-radius: 5px;
+}
+
+/* ============================================================================
+   ScrollBars
+   ============================================================================ */
+QScrollBar:vertical,
+QScrollBar:horizontal {
+    background: #1E1E1E;
+    border: none;
+}
+QScrollBar::handle {
+    background: #333333;
+    border-radius: 4px;
+    min-height: 20px;
+}
+QScrollBar::handle:hover {
+    background: #444444;
+}
+QScrollBar::add-line,
+QScrollBar::sub-line {
+    background: none;
+    height: 0;
+    width: 0;
+}
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: none;
+}
+
+/* ============================================================================
+   TabWidget / TabBar
+   ============================================================================ */
+QTabWidget::pane {
+    border: 1px solid #333333;
+    background: #121212;
+    border-radius: 4px;
+}
+QTabBar::tab {
+    background: #1E1E1E;
+    color: #E0E0E0;
+    padding: 6px 12px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    margin-right: 2px;
+}
+QTabBar::tab:selected {
+    background: #00FFCC;
+    color: #121212;
+}
+QTabBar::tab:hover {
+    background: #272727;
+}
+
+/* ============================================================================
+   MenuBar / ToolBar
+   ============================================================================ */
+QMenuBar {
+    background: #121212;
+}
+QMenuBar::item {
+    background: transparent;
+    color: #E0E0E0;
+    padding: 4px 12px;
+}
+QMenuBar::item:selected {
+    background: #272727;
+}
+QToolBar {
+    background: #121212;
+    border: none;
+    spacing: 4px;
+}
+
+/* ============================================================================
+   Disabled & Focus States
+   ============================================================================ */
+*:disabled {
+    color: #777777 !important;
+}
+*:focus {
+    outline: none;
+    border: 1px solid #00FFCC;
+}
+
+/* ============================================================================
+   LIGHT MODE (example placeholders – override dark above)
+   ============================================================================ */
+/*
+QWidget[theme="light"] {
+    background-color: #FFFFFF;
+    color: #121212;
+}
+QPushButton[theme="light"] {
+    background-color: #007ACC;
+    color: #FFFFFF;
+}
+*/

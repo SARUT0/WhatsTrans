@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/resources">
+    <file>theme.qss</file>
+    <file>icons/sun_mask.svg</file>
+  </qresource>
+</RCC>

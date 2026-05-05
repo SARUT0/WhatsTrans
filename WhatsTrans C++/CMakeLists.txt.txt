@@ -1,0 +1,128 @@
+cmake_minimum_required(VERSION 3.16)
+project(WhatsTransPlus VERSION 0.1 LANGUAGES CXX)
+
+# Compiler settings
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Qt build automation
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_INCLUDE_CURRENT_DIR ON)
+
+# Qt6 location
+set(Qt6_DIR "C:/Qt/6.9.2/mingw_64/lib/cmake/Qt6")
+
+# Find Qt6 modules
+find_package(Qt6 REQUIRED COMPONENTS Widgets Core Gui)
+
+# Include paths
+include_directories(
+    ${PROJECT_SOURCE_DIR}/src
+    ${PROJECT_SOURCE_DIR}/src/core
+    ${PROJECT_SOURCE_DIR}/src/utils
+    ${PROJECT_SOURCE_DIR}/src/helpers
+    ${PROJECT_SOURCE_DIR}/src/models
+    ${PROJECT_SOURCE_DIR}/src/engine
+    ${PROJECT_SOURCE_DIR}/third_party/sqlite
+    ${PROJECT_SOURCE_DIR}/third_party/nlohmann
+)
+
+# Source files (explicit list to fix AutoMoc)
+set(SOURCES
+    # Root
+    src/main.cpp
+
+    # GUI
+    src/gui/MainWindow.cpp
+    src/gui/MainWindow.h
+    src/gui/MainWindow.ui
+    src/gui/SettingsPanel.cpp
+    src/gui/SettingsPanel.h
+    src/gui/IOSRestoreView.cpp
+    src/gui/IOSRestoreView.h
+    src/gui/MediaPreviewer.cpp
+    src/gui/MediaPreviewer.h
+    src/gui/widgets/AndroidDeviceWidget.cpp
+    src/gui/widgets/AndroidDeviceWidget.h
+    src/gui/widgets/Spinner.cpp
+    src/gui/widgets/Spinner.h
+    src/gui/widgets/ToggleSwitch.cpp
+    src/gui/widgets/ToggleSwitch.h
+
+    # Core
+    src/core/AndroidAutoBackup.cpp
+    src/core/AndroidAutoBackup.h
+    src/core/AndroidExtractor.cpp
+    src/core/AndroidExtractor.h
+    src/core/ChatExporter.cpp
+    src/core/ChatExporter.h
+    src/core/ChatParser.cpp
+    src/core/ChatParser.h
+    src/core/DeviceManager.cpp
+    src/core/DeviceManager.h
+    src/core/IOSBuilder.cpp
+    src/core/IOSBuilder.h
+    src/core/TransferOrchestrator.cpp
+    src/core/TransferOrchestrator.h
+    src/core/RestorePreviewer.cpp
+    src/core/RestorePreviewer.h
+
+    # Models
+    src/models/ChatMessage.h
+    src/models/ChatThread.h
+
+    # Utils
+    src/utils/FileUtils.cpp
+    src/utils/FileUtils.h
+    src/utils/JsonUtils.cpp
+    src/utils/JsonUtils.h
+    src/utils/Logger.cpp
+    src/utils/Logger.h
+    src/utils/MinimalTarExtractor.cpp
+    src/utils/MinimalTarExtractor.h
+
+    #engine
+    src/engine/TransferEngine.cpp
+    src/engine/TransferEngine.h
+    # Third-party
+    third_party/sqlite/sqlite3.c
+)
+
+# Main executable
+add_executable(${PROJECT_NAME} ${SOURCES})
+
+# Qt resource file
+qt_add_resources(RESOURCES assets/resources.qrc)
+target_sources(${PROJECT_NAME} PRIVATE ${RESOURCES})
+
+# Link libraries
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE sqlite3 Qt6::Widgets Qt6::Core Qt6::Gui
+)
+
+# Windows icon embedding
+if(WIN32)
+    set(APP_ICON_RESOURCE_WINDOWS "${PROJECT_SOURCE_DIR}/assets/logo.rc")
+    enable_language(RC)
+    target_sources(${PROJECT_NAME} PRIVATE ${APP_ICON_RESOURCE_WINDOWS})
+
+    add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+        COMMAND "${Qt6_DIR}/../../../bin/windeployqt.exe" "$<TARGET_FILE:${PROJECT_NAME}>"
+    )
+endif()
+
+# Output directory
+set_target_properties(${PROJECT_NAME} PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/bin"
+)
+
+# Asset installation
+install(DIRECTORY assets/ DESTINATION "${PROJECT_SOURCE_DIR}/bin/assets")
+
+# Zlib integration
+target_include_directories(${PROJECT_NAME} PRIVATE "D:/zlib-1.3.1/zlib-1.3.1")
+target_link_directories(${PROJECT_NAME} PRIVATE "D:/zlib-1.3.1/zlib-1.3.1/build")
+target_link_libraries(${PROJECT_NAME} PRIVATE zlib)
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/third_party)

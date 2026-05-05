@@ -1,0 +1,48 @@
+# ------------------------------------------------------------
+# Legacy Build File — WhatsTrans.pro.legacy
+# This file is deprecated and no longer used in active builds.
+# The project now uses CMake exclusively.
+# ------------------------------------------------------------
+
+TEMPLATE = app
+TARGET   = WhatsTransGUI
+
+QT += widgets
+
+# GUI-only build (no console window)
+CONFIG += c++17 windows
+CONFIG -= console
+
+# Source files (for reference only)
+SOURCES += \
+    src/main.cpp \
+    src/core/DeviceManager.cpp \
+    src/core/AndroidExtractor.cpp \
+    src/core/IOSBuilder.cpp \
+    src/core/TransferOrchestrator.cpp \
+    src/utils/Logger.cpp \
+    src/utils/FileUtils.cpp \
+    src/utils/JsonUtils.cpp \
+    src/gui/MainWindow.cpp \
+    src/gui/SplashScreen.cpp
+
+HEADERS += \
+    src/core/DeviceManager.h \
+    src/core/AndroidExtractor.h \
+    src/core/IOSBuilder.h \
+    src/core/TransferOrchestrator.h \
+    src/utils/Logger.h \
+    src/utils/FileUtils.h \
+    src/utils/JsonUtils.h \
+    src/gui/MainWindow.h \
+    src/gui/SplashScreen.h
+
+INCLUDEPATH += \
+    src \
+    src/core \
+    src/utils \
+    src/gui \
+    third_party/nlohmann
+
+# Optional icon resource
+RESOURCES += assets/logo.ico

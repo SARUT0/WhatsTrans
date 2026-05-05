@@ -1,0 +1,139 @@
+#include "gui/SplashScreen.h"
+#include <QApplication>
+#include <QScreen>
+#include <QVBoxLayout>
+#include <QGuiApplication>
+#include <QSequentialAnimationGroup>
+#include <QPauseAnimation>
+
+SplashScreen::SplashScreen(const QPixmap& originalPix,
+                           int totalTasks,
+                           QWidget* parent)
+    : QSplashScreen(QPixmap(),
+                    Qt::WindowStaysOnTopHint | Qt::FramelessWindowHint),
+      totalTasks(totalTasks)
+{
+    // Scale logo to max 50% of primary screen width
+    QScreen* screen = QGuiApplication::primaryScreen();
+    int maxW = screen ? screen->availableGeometry().width() / 2
+                      : originalPix.width();
+    QPixmap scaled = originalPix;
+    if (originalPix.width() > maxW) {
+        scaled = originalPix.scaledToWidth(maxW,
+                                          Qt::SmoothTransformation);
+    }
+
+    setPixmap(scaled);
+    setFixedSize(scaled.size());
+
+    // Fade effect on window
+    windowEffect = new QGraphicsOpacityEffect(this);
+    setGraphicsEffect(windowEffect);
+    windowEffect->setOpacity(0.0);
+
+    // Container for labels and spinner
+    QWidget* container = new QWidget(this);
+    container->setAttribute(Qt::WA_TransparentForMouseEvents);
+    container->setFixedSize(scaled.size());
+
+    auto* layout = new QVBoxLayout(container);
+    layout->setContentsMargins(20, 20, 20, 20);
+    layout->addStretch();
+
+    // Tagline
+    taglineLabel = new QLabel("Your data. Your dignity.", container);
+    taglineLabel->setStyleSheet(
+        "color:#FFFFFF; font-size:18px; font-weight:bold;");
+    taglineLabel->setAlignment(Qt::AlignCenter);
+    layout->addWidget(taglineLabel);
+
+    // Spinner
+    spinnerLabel = new QLabel(container);
+    spinnerLabel->setAlignment(Qt::AlignCenter);
+    spinnerMovie = new QMovie(":/assets/spinner.gif");
+    spinnerLabel->setMovie(spinnerMovie);
+    layout->addWidget(spinnerLabel);
+
+    // Status text
+    statusLabel = new QLabel("Initializing...", container);
+    statusLabel->setStyleSheet("color:#AAAAAA; font-size:14px;");
+    statusLabel->setAlignment(Qt::AlignCenter);
+    layout->addWidget(statusLabel);
+
+    layout->addStretch();
+    container->move(0, 0);
+
+    // Staggered fade-ins
+    animateFadeIn(this,          800,   0);
+    animateFadeIn(taglineLabel,  800,  400);
+    animateFadeIn(spinnerLabel,  800,  800);
+    animateFadeIn(statusLabel,   800, 1200);
+}
+
+void SplashScreen::launch() {
+    show();
+    spinnerMovie->start();
+}
+
+void SplashScreen::setStatusText(const QString& text) {
+    statusLabel->setText(text);
+}
+
+void SplashScreen::markTaskComplete() {
+    completedTasks++;
+    if (completedTasks >= totalTasks) {
+        animateFadeOut(this, 800, [this]() {
+            spinnerMovie->stop();
+            emit splashFinished();
+            close();
+        });
+    }
+}
+
+void SplashScreen::animateFadeIn(QWidget* widget,
+                                int duration,
+                                int delay)
+{
+    // Prepare effect
+    auto* effect = new QGraphicsOpacityEffect(widget);
+    widget->setGraphicsEffect(effect);
+    effect->setOpacity(0.0);
+
+    // Build fade animation
+    auto* anim = new QPropertyAnimation(effect, "opacity", widget);
+    anim->setDuration(duration);
+    anim->setStartValue(0.0);
+    anim->setEndValue(1.0);
+    anim->setEasingCurve(QEasingCurve::InOutQuad);
+
+    // Optionally prepend a pause
+    auto* group = new QSequentialAnimationGroup(widget);
+    if (delay > 0) {
+        group->addAnimation(new QPauseAnimation(delay, group));
+    }
+    group->addAnimation(anim);
+    group->start(QAbstractAnimation::DeleteWhenStopped);
+}
+
+void SplashScreen::animateFadeOut(QWidget* widget,
+                                 int duration,
+                                 std::function<void()> onFinished)
+{
+    auto* effect = qobject_cast<QGraphicsOpacityEffect*>(
+                       widget->graphicsEffect());
+    if (!effect) {
+        effect = new QGraphicsOpacityEffect(widget);
+        widget->setGraphicsEffect(effect);
+        effect->setOpacity(1.0);
+    }
+
+    fadeAnim = new QPropertyAnimation(effect, "opacity", widget);
+    fadeAnim->setDuration(duration);
+    fadeAnim->setStartValue(effect->opacity());
+    fadeAnim->setEndValue(0.0);
+    fadeAnim->setEasingCurve(QEasingCurve::InOutQuad);
+    connect(fadeAnim, &QPropertyAnimation::finished, this, [onFinished]() {
+        if (onFinished) onFinished();
+    });
+    fadeAnim->start(QAbstractAnimation::DeleteWhenStopped);
+}

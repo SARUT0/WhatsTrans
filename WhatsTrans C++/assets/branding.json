@@ -1,0 +1,11 @@
+{
+  "name": "Boundless Transfer Core",
+  "version": "1.0.0",
+  "author": "The Boundless One",
+  "powered_by": "Boundless Tech",
+  "description": "A cinematic engine for WhatsApp migration from Android to iOS, built with dignity and polish.",
+  "icon": "logo.ico",
+  "splash": "logo.png",
+  "particle": "particle.png",
+  "license": "MIT"
+}

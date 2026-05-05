@@ -1,0 +1,45 @@
+#ifndef SPLASHSCREEN_H
+#define SPLASHSCREEN_H
+
+#include <QSplashScreen>
+#include <QTimer>
+#include <QLabel>
+#include <QMovie>
+#include <QGraphicsOpacityEffect>
+#include <QPropertyAnimation>
+#include <functional>
+
+class SplashScreen : public QSplashScreen {
+    Q_OBJECT
+
+public:
+    explicit SplashScreen(const QPixmap& pixmap,
+                          int totalTasks = 1,
+                          QWidget* parent = nullptr);
+
+    void launch();
+    void setStatusText(const QString& text);
+    void markTaskComplete();
+
+signals:
+    void splashFinished();
+
+private:
+    void animateFadeIn(QWidget* widget, int duration = 600, int delay = 0);
+    void animateFadeOut(QWidget* widget,
+                        int duration,
+                        std::function<void()> onFinished);
+
+    int totalTasks;
+    int completedTasks = 0;
+
+    QLabel* taglineLabel     = nullptr;
+    QLabel* spinnerLabel     = nullptr;
+    QLabel* statusLabel      = nullptr;
+    QMovie* spinnerMovie     = nullptr;
+
+    QGraphicsOpacityEffect* windowEffect = nullptr;
+    QPropertyAnimation*    fadeAnim      = nullptr;
+};
+
+#endif // SPLASHSCREEN_H
